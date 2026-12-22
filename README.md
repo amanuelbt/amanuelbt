@@ -18,31 +18,40 @@ I enjoy transforming ideas into practical software solutions while continuously 
 
 ## 🛠️ Languages and Tools
 
-**Languages**
+**💻 Programming Languages**
 
 <p>
-  <img src="https://skillicons.dev/icons?i=html,css,js,cpp" />
+  <img src="https://skillicons.dev/icons?i=js,java,python,cpp,html,css" alt="Programming Languages: JavaScript, Java, Python, C++, HTML, CSS" />
 </p>
 
-**Tools**
+**🎨 Frontend Development**
 
 <p>
-  <img src="https://skillicons.dev/icons?i=git,github,vscode" />
+  <img src="https://skillicons.dev/icons?i=react,tailwind,vite" alt="Frontend Development: React, Tailwind CSS, Vite" />
 </p>
 
-## 🚀 Featured Projects
+**⚙️ Backend & Database**
 
-### 1. Personal Portfolio
+<p>
+  <img src="https://skillicons.dev/icons?i=nodejs,express,mongodb,mysql" alt="Backend and Database: Node.js, Express.js, MongoDB, MySQL" />
+</p>
 
-A professional portfolio website showcasing my background, skills, and development projects.
+**🔧 Tools**
 
-### 2. Employee Payroll Management System
+<p>
+  <img src="https://skillicons.dev/icons?i=git,github,vscode,npm" alt="Tools: Git, GitHub, VS Code, npm" />
+</p>
 
-A C++ project using arrays, structures, and functions to manage employee information, working hours, and salary calculations.
+## 🚀 What I'm Interested In
 
-### 3. Arba Minch Hometown Website
-
-A responsive website showcasing the culture, attractions, food, and lifestyle of Arba Minch.
+- 🌐 Full-Stack Web Development
+- ⚛️ React Development
+- 🟢 Node.js & Express.js
+- 🍃 MongoDB & Database Systems
+- 🔐 Backend Development & APIs
+- ☁️ Cloud & Deployment
+- 🤖 Artificial Intelligence
+- 💡 Building Real-World Software Solutions
 
 ## 🎯 My Goals
 

@@ -11,7 +11,8 @@ import { ReadmePreview } from './components/ReadmePreview';
 
 type ViewMode = 'preview' | 'edit' | 'prompts' | 'source';
 
-const STORAGE_KEY_MARKDOWN = 'amanuelbt_readme_markdown_v1';
+const STORAGE_KEY_MARKDOWN = 'amanuelbt_readme_markdown_v2';
+const STORAGE_KEY_BASE = 'amanuelbt_readme_base_v2';
 const STORAGE_KEY_PROMPTS = 'amanuelbt_readme_prompts_v1';
 const STORAGE_KEY_GREETING = 'amanuelbt_readme_greeting_v1';
 
@@ -26,7 +27,14 @@ export function App() {
   const [view, setView] = useState<ViewMode>('preview');
   const [markdown, setMarkdown] = useState<string>(() => {
     try {
+      const savedBase = window.localStorage.getItem(STORAGE_KEY_BASE);
       const saved = window.localStorage.getItem(STORAGE_KEY_MARKDOWN);
+      // If README.md changed on disk, always display the latest file content
+      if (savedBase !== ORIGINAL_README) {
+        window.localStorage.setItem(STORAGE_KEY_BASE, ORIGINAL_README);
+        window.localStorage.setItem(STORAGE_KEY_MARKDOWN, ORIGINAL_README);
+        return ORIGINAL_README;
+      }
       return saved !== null ? saved : ORIGINAL_README;
     } catch {
       return ORIGINAL_README;
@@ -51,6 +59,7 @@ export function App() {
 
   useEffect(() => {
     try {
+      window.localStorage.setItem(STORAGE_KEY_BASE, ORIGINAL_README);
       window.localStorage.setItem(STORAGE_KEY_MARKDOWN, markdown);
     } catch {
       // Ignore storage quota errors
@@ -176,11 +185,11 @@ export function App() {
               amanuelbt / amanuelbt
             </h1>
             <p className="mt-3 text-[15px] leading-relaxed text-[#52525B]">
-              GitHub profile README repository imported with a single starter{' '}
+              Live preview and editor for the{' '}
               <code className="font-mono text-[13px] bg-[#F4F4F5] px-1.5 py-0.5 rounded text-[#18181B]">
-                README.md
-              </code>
-              . Preview the rendered profile, customize the Markdown directly, or fill in the starter prompts below.
+                amanuelbt/amanuelbt
+              </code>{' '}
+              GitHub profile <code className="font-mono text-[13px] bg-[#F4F4F5] px-1.5 py-0.5 rounded text-[#18181B]">README.md</code>.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#71717A] tabular-nums">
               <span>README.md</span>
@@ -189,7 +198,7 @@ export function App() {
               <span aria-hidden="true">·</span>
               <span>{stats.bytes} bytes</span>
               <span aria-hidden="true">·</span>
-              <span>{stats.isModified ? 'Edited locally' : 'Original import'}</span>
+              <span>{stats.isModified ? 'Edited locally' : 'Current file'}</span>
             </div>
           </div>
 
