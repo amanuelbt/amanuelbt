@@ -44,10 +44,6 @@ A C++ project using arrays, structures, and functions to manage employee informa
 
 A responsive website showcasing the culture, attractions, food, and lifestyle of Arba Minch.
 
-### 4. Empire Gym Management System
-
-A real-world gym management project focused on member registration, staff management, and attendance tracking.
-
 ## 🎯 My Goals
 
 - Improve my software development skills.
